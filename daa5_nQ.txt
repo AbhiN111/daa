@@ -32,6 +32,13 @@ def solve(row):
     return False
 
 if solve(0):
+-------------------------------------------------------------------------------------------
+Enter value N: 4
+N-Queen Matrix: 
+[0, 1, 0, 0]
+[0, 0, 0, 1]
+[1, 0, 0, 0]
+[0, 0, 1, 0]
     print("N-Queen Matrix: ")
     for row in board:
         print(row)
