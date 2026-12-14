@@ -27,6 +27,8 @@ for i in items:
         total_profit += ratio[i] * capacity
         break
 print("Maximum profit = ", total_profit)
+
+"""
 -------------------------------------------------------------------------------
 Enter number of items: 3
 Enter Profit: 60
@@ -38,3 +40,5 @@ Enter weight: 30
 Enter knapsack capacity: 50
 
 Maximum profit =  240.0
+
+"""
