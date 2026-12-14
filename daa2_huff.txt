@@ -57,10 +57,13 @@ def huffman_encoding(text):
 # Take input from user
 text = input("Enter text: ")
 huffman_encoding(text)
+
+"""
 -------------------------------------------------------------------------------
-Enter text: aaabbc
+"Enter text: aaabbc
 
 Huffman Code:
 a : 0
 c : 10
 b : 11
+"""
