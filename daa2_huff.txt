@@ -1,31 +1,30 @@
-#huffman encoding
 import heapq
 from collections import Counter
 
 class Node:
-    def init(self, char, freq):
+    def __init__(self, char, freq):
         self.char = char
         self.freq = freq
         self.left = None
         self.right = None
 
-    def lt(self, other):
+    def __lt__(self, other):
         return self.freq < other.freq
 
 def huffman_encoding(text):
 
-    #count frequency of each char
+    # Count frequency of each character
     frequency = Counter(text)
 
-    #create min heap
+    # Create min heap
     heap = []
     for char, freq in frequency.items():
-        heapq.heappush(heap, Node(char,freq))
+        heapq.heappush(heap, Node(char, freq))
 
-    #build huffman tree
+    # Build Huffman tree
     while len(heap) > 1:
         left = heapq.heappop(heap)
-        right = heap.heappop(heap)
+        right = heapq.heappop(heap)
 
         new_node = Node(None, left.freq + right.freq)
         new_node.left = left
@@ -35,8 +34,9 @@ def huffman_encoding(text):
 
     root = heap[0]
 
-    #generate huffman code
+    # Generate Huffman code
     codes = {}
+
     def generate_code(node, code):
         if node is None:
             return
@@ -46,9 +46,21 @@ def huffman_encoding(text):
             return
 
         generate_code(node.left, code + '0')
-        generate_code(node.left, code + '1')
+        generate_code(node.right, code + '1')
+
     generate_code(root, "")
 
-    print("\nHuffman Code: ")
-    for char, code in code.item():
-        print(char, ":" , code)
+    print("\nHuffman Code:")
+    for char, code in codes.items():
+        print(char, ":", code)
+
+# Take input from user
+text = input("Enter text: ")
+huffman_encoding(text)
+-------------------------------------------------------------------------------
+Enter text: aaabbc
+
+Huffman Code:
+a : 0
+c : 10
+b : 11
